@@ -5,6 +5,8 @@ import cookieParser from "cookie-parser";
 import { PORT } from "./config/env.js";
 import formRoute from "./routes/formRoute.js";
 import cors from "cors";
+import path from "path";
+import { fileURLToPath } from "url";
 const app = express();
 const port = PORT;
 
@@ -13,8 +15,11 @@ app.use(cors(corsConfig));
 app.use(cookieParser());
 app.use(json());
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
 app.get("/", (req, res) => {
-  res.send("welcome api tester");
+  res.sendFile(path.join(__dirname, "index.html"));
 });
 
 app.use("/api/form", formRoute);
