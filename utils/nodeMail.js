@@ -18,7 +18,6 @@ const sendWelcomeEmail = async (data) => {
   const RECIPIENT_EMAIL = [
     data?.platformEmail,
     YOUR_EMAIL_ADDRESS,
-    "fiaalekh@gmail.com",
   ];
 
   try {
