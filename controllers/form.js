@@ -11,7 +11,7 @@ export const createForm = async (req, res) => {
       email,
       product,
       place,
-      message
+      message,
     } = req.body;
 
     if (!platform && !name && !phone && !email && !place && !platformEmail) {
@@ -44,40 +44,50 @@ export const createForm = async (req, res) => {
   } catch (error) {
     console.log(error);
     res.status(500).json({
-      message: "some things error while create the creating the form",
-      success: true,
+      message: "Error while creating the form",
+      success: false,
     });
   }
 };
 
-export const deleteForm = async () => {
+export const deleteForm = async (req, res) => {
   try {
-  } catch (error) {
-    console.log(error);
-    res.status(500).json({
-      message: "some things error while create the creating the form",
+    const { id } = req.params;
+    const form = await Form.findByIdAndDelete(id);
+
+    if (!form) {
+      return res.status(404).json({
+        message: "Form not found",
+        success: false,
+      });
+    }
+
+    res.status(200).json({
+      message: "Form deleted successfully",
       success: true,
     });
-  }
-};
-export const editForm = async () => {
-  try {
   } catch (error) {
     console.log(error);
     res.status(500).json({
-      message: "some things error while create the creating the form",
-      success: true,
+      message: "Error while deleting the form",
+      success: false,
     });
   }
 };
 
-export const getAllForm = async () => {
+export const getLastForm = async (req, res) => {
   try {
+    const forms = await Form.find().sort({ createdAt: -1 }).limit(30);
+    res.status(200).json({
+      success: true,
+      message: "Successfully retrieved the last 30 forms.",
+      data: forms,
+    });
   } catch (error) {
     console.log(error);
     res.status(500).json({
-      message: "some things error while create the creating the form",
-      success: true,
+      message: "Error while retrieving forms",
+      success: false,
     });
   }
 };
