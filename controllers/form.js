@@ -3,6 +3,8 @@ import sendWelcomeEmail from "../utils/nodeMail.js";
 
 export const createForm = async (req, res) => {
   try {
+    console.log("REQ BODY:", req.body); 
+
     const {
       platform,
       platformEmail,
@@ -12,12 +14,12 @@ export const createForm = async (req, res) => {
       product,
       place,
       priceRange,
-      message
+      message,
     } = req.body;
 
-    if (!platform && !name && !phone && !email && !place && !platformEmail) {
-      return res.status(500).json({
-        message: "please fill appropriate info",
+    if (!platform || !name || !phone || !email || !place || !platformEmail) {
+      return res.status(400).json({
+        message: "Please fill all required fields",
         success: false,
       });
     }
@@ -36,17 +38,21 @@ export const createForm = async (req, res) => {
 
     await newForm.save();
 
+    console.log("SAVED DATA:", newForm.toObject()); // 🔥 STEP 2
+
+    // ✅ IMPORTANT: convert to plain object
+    await sendWelcomeEmail(newForm.toObject());
+
+    console.log("EMAIL DATA SENT:", newForm.toObject()); // 🔥 STEP 3
+
     res.status(201).json({
       success: true,
-      message: "thanks for filling the form",
+      message: "Form submitted successfully",
       data: newForm,
     });
 
-    sendWelcomeEmail(newForm);
-    console.log("Email sent successfully" , newForm);
-  
   } catch (error) {
-    console.log(error);
+    console.log("ERROR:", error);
     res.status(500).json({
       message: "Error while creating the form",
       success: false,
