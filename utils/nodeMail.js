@@ -15,10 +15,7 @@ const transporter = nodemailer.createTransport({
 
 // 2. Wrap the Mailer Call in an Async Function
 const sendWelcomeEmail = async (data) => {
-  const RECIPIENT_EMAIL = [
-    data?.platformEmail,
-    YOUR_EMAIL_ADDRESS,
-  ];
+  const RECIPIENT_EMAIL = [data?.platformEmail, YOUR_EMAIL_ADDRESS];
 
   try {
     const info = await transporter.sendMail({
@@ -64,7 +61,7 @@ const sendWelcomeEmail = async (data) => {
 
 <tr>
   <td>Price Range</td>
-  <td>${data.priceRange || "N/A"}</td>
+  <td>${data?.priceRange || "N/A"}</td>
 </tr>
 
     <tr>
@@ -79,7 +76,7 @@ const sendWelcomeEmail = async (data) => {
     console.log("Message sent successfully!");
     console.log(
       "Preview URL (for Ethereal only):",
-      nodemailer.getTestMessageUrl(info)
+      nodemailer.getTestMessageUrl(info),
     );
   } catch (error) {
     console.error("Error sending email:", error);
