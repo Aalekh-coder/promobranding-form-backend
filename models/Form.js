@@ -25,13 +25,22 @@ const fromSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+
     product: {
       type: String,
     },
+
     place: {
       type: String,
       required: true,
     },
+
+   
+    priceRange: {
+      type: String,
+      required: false, 
+    },
+
     message: {
       type: String,
       required: true,
@@ -39,5 +48,6 @@ const fromSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
+
 const Form = mongoose.model("Form", fromSchema);
 export default Form;

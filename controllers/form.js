@@ -11,6 +11,7 @@ export const createForm = async (req, res) => {
       email,
       product,
       place,
+        priceRange,
       message
     } = req.body;
 
@@ -29,6 +30,7 @@ export const createForm = async (req, res) => {
       email,
       product,
       place,
+      priceRange,
       message,
     });
 
