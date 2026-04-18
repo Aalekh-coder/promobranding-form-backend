@@ -54,20 +54,23 @@ const sendWelcomeEmail = async (data) => {
       <td style="border: 1px solid #999; padding: 8px;">Product</td>
       <td style="border: 1px solid #999; padding: 8px;">${data?.product}</td>
     </tr>
-    <tr>
-      <td style="border: 1px solid #999; padding: 8px;">Place</td>
-      <td style="border: 1px solid #999; padding: 8px;">${data?.place}</td>
-    </tr>
-
-<tr>
-  <td>Price Range</td>
-  <td>${data?.priceRange || "N/A"}</td>
+   <tr>
+  <td style="border: 1px solid #999; padding: 8px;">Place</td>
+  <td style="border: 1px solid #999; padding: 8px;">${data?.place}</td>
 </tr>
 
-    <tr>
-      <td style="border: 1px solid #999; padding: 8px;">Message</td>
-      <td style="border: 1px solid #999; padding: 8px;">${data?.message}</td>
-    </tr>
+<tr>
+  <td style="border: 1px solid #999; padding: 8px;">Price Range</td>
+  <td style="border: 1px solid #999; padding: 8px;">
+    ${data?.priceRange || "N/A"}
+  </td>
+</tr>
+
+<tr>
+  <td style="border: 1px solid #999; padding: 8px;">Message</td>
+  <td style="border: 1px solid #999; padding: 8px;">${data?.message}</td>
+</tr>
+
   </table>
         </div>
       `, // HTML content
